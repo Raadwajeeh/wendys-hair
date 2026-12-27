@@ -24,7 +24,8 @@
 </div><div class="pole" aria-hidden="true"><i></i></div></header>
 <main id="main">
 <div class="hero">
-<video id="film" src="assets/hero.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+<video id="film" poster="assets/hero.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"><source src="assets/hero-mobiel.mp4" type="video/mp4" media="(orientation:portrait)"><source src="assets/hero.mp4" type="video/mp4"></video>
+<script>if(matchMedia('(orientation:portrait)').matches)document.getElementById('film').poster='assets/hero-mobiel.jpg'</script>
 <div class="wrap stage">
 <div class="say"><h1><span class="s1">Saai haar?</span> <span class="s2">Dat knippen</span> <span class="s3">we eraf.</span></h1>
 <p>Knallende kleuren en harde coupes, in tattoostudio Inked by Fatje, Meppel.</p>
@@ -81,7 +82,6 @@
 <p class="p"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Wendy%27s+Hair%2C+Parallelweg+23%2C+7941+HH+Meppel" target="_blank" rel="noopener">Plan je route</a></p></div>
 <div><table><caption id="open">Openingstijden</caption><tbody><tr data-d="1"><th scope="row">Maandag</th><td>Gesloten</td></tr><tr data-d="2"><th scope="row">Dinsdag</th><td>9.00 tot 16.00</td></tr><tr data-d="3"><th scope="row">Woensdag</th><td>9.00 tot 16.00</td></tr><tr data-d="4"><th scope="row">Donderdag</th><td>9.00 tot 16.00</td></tr><tr data-d="5"><th scope="row">Vrijdag</th><td>9.00 tot 16.00</td></tr><tr data-d="6"><th scope="row">Zaterdag</th><td>9.00 tot 16.00</td></tr><tr data-d="0"><th scope="row">Zondag</th><td>Gesloten</td></tr></tbody></table><p class="note">Wendy werkt op afspraak. Rond feestdagen: even appen.</p>
 <ul class="ways"><li><a href="tel:+31682049606">06 82049606</a></li><li><a href="mailto:wendyshairmeppel@gmail.com">wendyshairmeppel@gmail.com</a></li><li><a href="https://www.instagram.com/wendys_hair_meppel/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/p/Wendys-Hair-100092243207417/" target="_blank" rel="noopener">Facebook</a></li></ul></div>
-<img class="logo" src="assets/logo-hero.png" alt="" width="820" height="1105" loading="lazy">
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><span>Wendy’s Hair, Meppel</span><button type="button" class="needs" id="pv">Privacy</button><span>Ontwerp: RaadWajeeh Digital</span></div></footer>

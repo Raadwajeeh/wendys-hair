@@ -174,7 +174,7 @@ legend,.lab{font-weight:700;padding:0;margin-bottom:8px;display:block}
 .out h3{margin-top:34px;font-size:clamp(1.875rem,3.2vw,2.75rem);line-height:1.04}
 
 /* bezoek */
-.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:clamp(32px,5vw,72px);align-items:start}
+.visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
 .addr{font-style:normal;font:700 1.5rem/1.35 var(--font-display);margin-top:24px}
 .visit .p{margin-top:18px;max-width:36ch}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
@@ -184,7 +184,6 @@ td{text-align:right}
 tr.now th,tr.now td{font-weight:800}
 .ways{list-style:none;margin:16px 0 0;padding:0}
 .ways a{display:block;padding:9px 0;font-weight:600;overflow-wrap:anywhere}
-.logo{width:min(100%,300px);height:auto;transform:rotate(4deg)}
 .foot{background:var(--color-ink);color:var(--color-on-ink);padding:28px 0 32px;font-size:.9375rem}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 .foot button{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
@@ -206,7 +205,6 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .mark span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .visit{grid-template-columns:repeat(2,minmax(0,1fr))}
   .book,.salon,.talk,.out{grid-template-columns:minmax(0,1fr)}
   .sheet{position:static}
 }
@@ -214,7 +212,7 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .foot{padding-bottom:104px}
   .top .btn{display:none}
   .mark img{height:50px}
-  .top>.wrap{min-height:58px;padding-right:0}.top nav a{padding-inline:11px;font-size:.9375rem}.top nav a:first-child{display:none}
+  .top>.wrap{min-height:58px;padding-right:4px;gap:8px}.top nav a{padding-inline:clamp(5px,1.9vw,11px);font-size:clamp(.875rem,3.85vw,.9375rem)}
   .hero{margin-top:-70px;height:calc(100svh - 90px);min-height:560px}
   .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-block:84px 92px;gap:8px}
   .big-logo{grid-row:1;justify-self:end;height:100%;max-height:44svh;min-height:0}
@@ -225,7 +223,6 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .ring{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;gap:0}
   .hint{position:static;display:table;margin:22px 0 0 var(--gut)}
   .tile span{font-size:.8125rem;padding:5px 8px 4px 5px}
-  .logo{width:190px}
   .ring li{height:52vw}.ring li:nth-child(n+5){margin-top:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scrollbar-width:none}
@@ -235,6 +232,7 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .bar a{min-height:50px;padding:8px 12px}
   .bar .call{background:var(--color-pink);color:var(--color-ink)}
 }
+@media (min-width:761px) and (orientation:portrait){.hero video{object-position:50% 10%}}
 @media (max-width:350px){.top nav a:nth-child(4){display:none}}
 @media (max-width:520px){.quotes,.visit{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
