@@ -46,4 +46,20 @@ write();
 /* vandaag */
 var row=$('tr[data-d="'+nl.getDay()+'"]');if(row)row.className='now';
 if(nl.getDay()>1&&nl.getHours()>=9&&nl.getHours()<16)$('#open').textContent='Nu open tot 16.00';
+/* logo wordt klein zodra je scrolt, zodat hij geen tekst bedekt */
+var top=$('.top');new IntersectionObserver(function(e){top.classList.toggle('small',!e[0].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe($('h1'));
+/* mening van de eigenaar: hoort bij het concept, mag weg als de site live gaat */
+var fd=$('#mening'),wens=$('#wens'),KEY='wendy-mening';
+if(fd){
+ var fb=function(){var y=[],x=[];$$('.rate li').forEach(function(l){var b=$('[aria-pressed=true]',l);if(b)(b.dataset.v==='1'?y:x).push(l.dataset.k)});
+  var m='Mijn mening over de website van Wendy’s Hair';if(y.length)m+='\n\nMooi zo: '+y.join(', ');if(x.length)m+='\n\nMag anders: '+x.join(', ');if(wens.value.trim())m+='\n\nWensen: '+wens.value.trim();
+  $('#fbsend').href='https://wa.me/?text='+encodeURIComponent(m);$('#fbcopy').textContent='Kopieer tekst';
+  try{localStorage.setItem(KEY,JSON.stringify({y:y,x:x,w:wens.value}))}catch(e){}
+  return m};
+ try{var o=JSON.parse(localStorage.getItem(KEY));if(o){wens.value=o.w||'';$$('.rate li').forEach(function(l){$$('button',l).forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.v==='1'?o.y:o.x).indexOf(l.dataset.k)>-1))})})}}catch(e){}
+ $$('.rate li').forEach(function(l){$$('button',l).forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';$$('button',l).forEach(function(z){z.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(!on));fb()}})});
+ wens.oninput=fb;fb();
+ $('#fb').onclick=function(){fd.showModal()};
+ $('#fbcopy').onclick=function(){var b=this,m=fb();function no(){b.textContent='Kopiëren lukt niet, gebruik WhatsApp'}try{navigator.clipboard.writeText(m).then(function(){b.textContent='Gekopieerd'},no)}catch(e){no()}}
+}
 })();
