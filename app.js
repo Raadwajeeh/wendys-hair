@@ -9,6 +9,12 @@ $$('.chips button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;
 all.onclick=function(){open=true;show();tiles[FIRST].focus()};
 $$('[data-go]').forEach(function(a){a.addEventListener('click',function(){filter=a.dataset.go;show()})});
 show();
+/* film: rustig, zonder geluid, altijd te stoppen */
+var film=$('#film'),stop=$('#stop'),halted=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function roll(){halted?film.pause():film.play().catch(function(){});stop.textContent=halted?'Speel video':'Stop video'}
+if(halted){film.removeAttribute('autoplay');roll()}
+stop.onclick=function(){halted=!halted;roll()};
+new IntersectionObserver(function(e){if(!halted)e[0].isIntersecting?film.play().catch(function(){}):film.pause()}).observe(film);
 /* menu volgt de pagina */
 var links=$$('.top nav a'),io=new IntersectionObserver(function(es){es.forEach(function(e){var a=links.filter(function(l){return l.hash==='#'+e.target.id})[0];if(a)a.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(function(l){io.observe($(l.hash))});
