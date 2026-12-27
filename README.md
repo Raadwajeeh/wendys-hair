@@ -4,7 +4,7 @@ Conceptvoorstel van RaadWajeeh Digital voor kapsalon Wendy's Hair in Meppel. Dit
 
 Statische site: HTML, CSS en JavaScript, zonder bouwstap. Open `index.html` of zet de map op een webserver.
 
-- Hero met video en eigen muziek (geluid staat standaard uit)
+- Rustige hero met titel en logo, zonder bewegend beeld
 - Galerij met filter op kleur en stijl
 - Afspraakbericht dat zichzelf schrijft voor WhatsApp
 

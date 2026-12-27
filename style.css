@@ -1,4 +1,4 @@
-/* Hallmark · custom · theme: custom · idea: "everything is cut: one blade angle runs from the film through the headline into every section edge" · vibe: "loud, tattoo flash, polka dots, hair dye" · paper: hot pink · accent: the logo's hot pink · faces: Bitter 900, DM Sans · hero: real hair hanging in layers from the top edge · genre: editorial */
+/* Hallmark · custom · theme: custom · idea: "everything is cut: one blade angle runs from the hero into every section edge" · vibe: "loud, tattoo flash, polka dots, hair dye" · paper: hot pink · accent: the logo's hot pink · faces: Bitter 900, DM Sans · hero: real hair hanging in layers from the top edge · genre: editorial */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, photo sizes are capped by the source; tiles stay under their pixel size */
 /* Hallmark · waive 83 · 30 customer photos in one filterable gallery · a hair salon is chosen on its photos and the gallery is the reason to visit */
 @font-face{font-family:"Bitter W";src:url(assets/display.woff) format("woff");font-weight:100 900;font-display:swap}
@@ -28,7 +28,6 @@ section{padding-block:var(--sec)}
 .dark :focus-visible,.violet :focus-visible,.bar :focus-visible,dialog :focus-visible{outline-color:var(--color-pink)}
 .skip{position:absolute;left:12px;top:-80px;background:var(--color-ink);color:var(--color-white);padding:12px 18px;z-index:60}
 .skip:focus{transform:translateY(92px)}
-.concept{background:var(--color-ink);color:var(--color-on-ink);font-size:.875rem;line-height:1.4;padding:9px var(--gut);text-align:center}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border:0;border-radius:var(--r);background:var(--color-hot);color:var(--color-white);font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .16s,transform .16s var(--ease)}
 .btn:hover{background:var(--color-hot-deep)}
@@ -54,7 +53,7 @@ section{padding-block:var(--sec)}
 .top :focus-visible{outline-color:var(--color-yellow);outline-offset:-4px}
 .btn.yel{background:var(--color-yellow);color:var(--color-ink)}.btn.yel:hover{background:var(--color-white)}
 
-/* every section is cut at the angle of the film */
+/* every section is cut at one angle */
 .cut{position:relative;margin-top:calc(-1*var(--slant));padding-top:calc(var(--sec) + var(--slant)*.6);padding-bottom:calc(var(--sec) + var(--slant));clip-path:polygon(0 var(--slant),100% 0,100% 100%,0 100%)}
 .cut.b{clip-path:polygon(0 0,100% var(--slant),100% 100%,0 100%)}
 #bezoek{padding-bottom:var(--sec);background:var(--color-pink)}
@@ -63,33 +62,20 @@ section{padding-block:var(--sec)}
 .violet{background:var(--color-violet);color:var(--color-white)}
 .dotted{background:var(--color-pink) radial-gradient(circle,var(--color-pink-soft) 0 11px,transparent 12px) 0 0/64px 64px}
 
-/* hero: film, cut headline, die-cut logo */
-.hero{position:relative;height:clamp(620px,calc(100svh - 50px),1000px);margin-top:-88px;overflow:clip;background:var(--color-ink)}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;gap:24px;padding-block:106px 44px}
-h1{font-size:clamp(3rem,min(7.5vw,12svh),6.75rem);line-height:1;letter-spacing:-.035em}
-h1 span{display:table;padding:.08em .26em .16em;transform:rotate(-2.5deg);transform-origin:0 50%}
-.s1{background:var(--color-ink);color:var(--color-white)}
-.s2{background:var(--color-yellow);margin-left:.45em;margin-top:-.06em}
-.s3{background:var(--color-hot);color:var(--color-white);margin-top:-.06em}
-.say p{background:var(--color-ink);color:var(--color-white);font-weight:600;font-size:1.1875rem;line-height:1.45;padding:12px 18px;max-width:27em;margin-top:26px}
-.acts{margin-top:14px}
+/* hero: stands still. One dark field, one pink cut behind the logo, one accent in the headline */
+.hero{position:relative;height:clamp(500px,calc(100svh - 128px),820px);overflow:clip;background:var(--color-ink)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--color-pink);clip-path:polygon(66% 0,100% 0,100% 100%,58% 100%)}
+.stage{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:24px;padding-block:32px}
+h1{font-size:clamp(3rem,min(6.6vw,13svh),6.25rem);line-height:1.04;letter-spacing:-.035em;color:var(--color-white)}
+h1 span{display:table}
+.s3{background:var(--color-hot);padding:.02em .2em .12em;margin:.2em 0 0 -.06em;transform:rotate(-2deg);transform-origin:0 50%}
+.say p{color:var(--color-on-ink);font-weight:500;font-size:1.25rem;line-height:1.5;max-width:25em;margin-top:28px}
+.acts{margin-top:28px}
 .acts .btn{font-size:1.25rem;min-height:60px;padding-inline:34px}
-.big-logo{justify-self:end;align-self:center;height:min(74svh,680px);width:auto;max-width:100%;object-fit:contain;transform:rotate(5deg)}
-.ctrl{position:absolute;right:var(--gut);bottom:20px;display:flex;gap:8px}
-.ctrl button{min-height:44px;padding:8px 16px;border:0;background:var(--color-ink);color:var(--color-white);font-weight:700;cursor:pointer;border-radius:0}
-.ctrl button:hover,.ctrl button[aria-pressed=true]{background:var(--color-yellow);color:var(--color-ink)}
+.big-logo{justify-self:end;height:min(66svh,620px);width:auto;max-width:100%;object-fit:contain}
 .hero :focus-visible{outline-color:var(--color-yellow);outline-offset:4px}
-@media (prefers-reduced-motion:no-preference){
- h1 span{animation:chop .5s var(--ease) backwards}.s2{animation-delay:.12s}.s3{animation-delay:.24s}
- .big-logo{animation:slap .55s .4s cubic-bezier(.3,1.7,.5,1) backwards}
- .pole i{animation:pole 1.6s linear infinite}
-}
-@keyframes chop{from{transform:translateX(-110vw) rotate(-2.5deg)}}
-@keyframes slap{from{transform:rotate(-22deg) scale(1.7);opacity:0}}
-@keyframes pole{to{transform:translateX(-113.14px)}}
 .pole{height:12px;overflow:hidden;background:var(--color-white)}
-.pole i{display:block;height:100%;width:calc(100% + 120px);background:repeating-linear-gradient(45deg,var(--color-hot) 0 20px,var(--color-white) 20px 40px,var(--color-blue) 40px 60px,var(--color-white) 60px 80px)}
+.pole i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--color-hot) 0 20px,var(--color-white) 20px 40px,var(--color-blue) 40px 60px,var(--color-white) 60px 80px)}
 
 /* kleurenring: the swatches hang like layered hair */
 .ringsec{padding-block:clamp(48px,7vw,88px) calc(var(--slant) + 56px)}
@@ -213,13 +199,12 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .top .btn{display:none}
   .mark img{height:50px}
   .top>.wrap{min-height:58px;padding-right:4px;gap:8px}.top nav a{padding-inline:clamp(5px,1.9vw,11px);font-size:clamp(.875rem,3.85vw,.9375rem)}
-  .hero{margin-top:-70px;height:calc(100svh - 90px);min-height:560px}
-  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-block:84px 92px;gap:8px}
-  .big-logo{grid-row:1;justify-self:end;height:100%;max-height:44svh;min-height:0}
-  h1{font-size:clamp(2.5rem,13.4vw,4rem)}.s2{margin-left:.2em}
-  .say p{font-size:1rem;margin-top:14px;padding:10px 14px}.say .acts{display:none}
-  .ctrl{left:var(--gut);right:auto;bottom:88px}.ctrl button{padding-inline:12px}
-  .stage{padding-bottom:148px}
+  .hero{height:calc(100svh - 140px);min-height:440px;max-height:720px}
+  .hero::before{clip-path:polygon(0 0,100% 0,100% 42%,0 54%)}
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding-block:16px 28px;gap:14px}
+  .big-logo{grid-row:1;justify-self:center;height:100%;min-height:0}
+  h1{font-size:clamp(2.25rem,min(12vw,8svh),4rem)}
+  .say p{font-size:1.0625rem;margin-top:16px}.say .acts{display:none}
   .ring{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;gap:0}
   .hint{position:static;display:table;margin:22px 0 0 var(--gut)}
   .tile span{font-size:.8125rem;padding:5px 8px 4px 5px}
@@ -232,7 +217,6 @@ dialog::backdrop{background:var(--color-ink);opacity:.86}
   .bar a{min-height:50px;padding:8px 12px}
   .bar .call{background:var(--color-pink);color:var(--color-ink)}
 }
-@media (min-width:761px) and (orientation:portrait){.hero video{object-position:50% 10%}}
 @media (max-width:350px){.top nav a:nth-child(4){display:none}}
 @media (max-width:520px){.quotes,.visit{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
