@@ -9,13 +9,12 @@ $$('.chips button').forEach(function(b){b.onclick=function(){filter=b.dataset.f;
 all.onclick=function(){open=true;show();tiles[FIRST].focus()};
 $$('[data-go]').forEach(function(a){a.addEventListener('click',function(){filter=a.dataset.go;show()})});
 show();
-/* film en geluid */
-var film=$('#film'),snd=$('#snd'),stop=$('#stop'),ac;
-function halt(on){on?film.pause():film.play().catch(function(){});stop.setAttribute('aria-pressed',on);stop.textContent=on?'Speel video':'Stop video'}
-snd.onclick=function(){film.muted=!film.muted;film.volume=.7;snd.setAttribute('aria-pressed',!film.muted);snd.textContent=film.muted?'Geluid aan':'Geluid uit';if(!film.muted&&film.paused)halt(false)};
-stop.onclick=function(){halt(!film.paused)};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){film.removeAttribute('autoplay');halt(true)}
-new IntersectionObserver(function(e){if(stop.getAttribute('aria-pressed')==='true')return;e[0].isIntersecting?film.play().catch(function(){}):film.pause()}).observe(film);
+/* film: rustig, zonder geluid, altijd te stoppen */
+var film=$('#film'),stop=$('#stop'),halted=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function roll(){halted?film.pause():film.play().catch(function(){});stop.textContent=halted?'Speel video':'Stop video'}
+if(halted){film.removeAttribute('autoplay');roll()}
+stop.onclick=function(){halted=!halted;roll()};
+new IntersectionObserver(function(e){if(!halted)e[0].isIntersecting?film.play().catch(function(){}):film.pause()}).observe(film);
 /* menu volgt de pagina */
 var links=$$('.top nav a'),io=new IntersectionObserver(function(es){es.forEach(function(e){var a=links.filter(function(l){return l.hash==='#'+e.target.id})[0];if(a)a.classList.toggle('on',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(function(l){io.observe($(l.hash))});
@@ -25,10 +24,14 @@ tiles.forEach(function(t){t.onclick=function(){var i=$('img',t);$('#vi').src=i.s
 $('#want').onclick=function(){want=cur;v.close();write();$('#afspraak').scrollIntoView()};
 $$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()})});
 $('#pv').onclick=function(){$('#priv').showModal()};
+/* officiele feestdagen: dan geen 'Nu open' en geen dag om te kiezen */
+function feestdag(d){var y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),q=h+l-7*m+114;
+ var pasen=Date.UTC(y,Math.floor(q/31)-1,q%31+1),na=Math.round((Date.UTC(y,d.getMonth(),d.getDate())-pasen)/864e5),koning=new Date(y,3,27).getDay()===0?26:27;
+ return ['1-1','4-'+koning,'12-25','12-26'].indexOf((d.getMonth()+1)+'-'+d.getDate())>-1||[0,1,39,49,50].indexOf(na)>-1}
 /* afspraak: open dagen zijn dinsdag tot en met zaterdag, 9 tot 16 uur, Nederlandse tijd */
 var nl=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Amsterdam'})),box=$('#days'),d=new Date(nl),n=0;
 if(nl.getHours()>=15)d.setDate(d.getDate()+1);
-while(n<6){var md=(d.getMonth()+1)+'-'+d.getDate();if(d.getDay()>1&&['1-1','12-25','12-26'].indexOf(md)<0){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+while(n<6){if(d.getDay()>1&&!feestdag(d)){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
  b.textContent=d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');b.dataset.v='op '+d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});box.appendChild(b);n++}d.setDate(d.getDate()+1)}
 function single(g){$$('button',g).forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';$$('button',g).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(!on));write()}})}
 single(box);single($('#part'));
@@ -45,21 +48,5 @@ function write(){
 write();
 /* vandaag */
 var row=$('tr[data-d="'+nl.getDay()+'"]');if(row)row.className='now';
-if(nl.getDay()>1&&nl.getHours()>=9&&nl.getHours()<16)$('#open').textContent='Nu open tot 16.00';
-/* logo wordt klein zodra je scrolt, zodat hij geen tekst bedekt */
-var top=$('.top');new IntersectionObserver(function(e){top.classList.toggle('small',!e[0].isIntersecting)},{rootMargin:'-90px 0px 0px'}).observe($('h1'));
-/* mening van de eigenaar: hoort bij het concept, mag weg als de site live gaat */
-var fd=$('#mening'),wens=$('#wens'),KEY='wendy-mening';
-if(fd){
- var fb=function(){var y=[],x=[];$$('.rate li').forEach(function(l){var b=$('[aria-pressed=true]',l);if(b)(b.dataset.v==='1'?y:x).push(l.dataset.k)});
-  var m='Mijn mening over de website van Wendy’s Hair';if(y.length)m+='\n\nMooi zo: '+y.join(', ');if(x.length)m+='\n\nMag anders: '+x.join(', ');if(wens.value.trim())m+='\n\nWensen: '+wens.value.trim();
-  $('#fbsend').href='https://wa.me/?text='+encodeURIComponent(m);$('#fbcopy').textContent='Kopieer tekst';
-  try{localStorage.setItem(KEY,JSON.stringify({y:y,x:x,w:wens.value}))}catch(e){}
-  return m};
- try{var o=JSON.parse(localStorage.getItem(KEY));if(o){wens.value=o.w||'';$$('.rate li').forEach(function(l){$$('button',l).forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.v==='1'?o.y:o.x).indexOf(l.dataset.k)>-1))})})}}catch(e){}
- $$('.rate li').forEach(function(l){$$('button',l).forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';$$('button',l).forEach(function(z){z.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',String(!on));fb()}})});
- wens.oninput=fb;fb();
- $('#fb').onclick=function(){fd.showModal()};
- $('#fbcopy').onclick=function(){var b=this,m=fb();function no(){b.textContent='Kopiëren lukt niet, gebruik WhatsApp'}try{navigator.clipboard.writeText(m).then(function(){b.textContent='Gekopieerd'},no)}catch(e){no()}}
-}
+if(nl.getDay()>1&&!feestdag(nl)&&nl.getHours()>=9&&nl.getHours()<16)$('#open').textContent='Nu open tot 16.00';
 })();
